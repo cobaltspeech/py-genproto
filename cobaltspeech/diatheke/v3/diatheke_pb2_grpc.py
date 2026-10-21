@@ -127,13 +127,11 @@ class DiathekeServiceServicer:
     def StreamASRWithPartials(self, request_iterator, context):
         """Performs bidirectional streaming speech recognition. Receive results while
         sending audio. Each result will either be a partial ASR result, or a final
-        result. Partial results will be sent as soon as they are ready, and all
-        results will be sent, regardless of any wakeword configuration in the
-        session. A final result will be sent exactly once, and the stream will be
-        closed then. If a session has a wakeword enabled, the final result will
-        only be emitted if the required wakeword is present. The ASRResult in the
-        final message maybe used in the UpdateSession method for further dialog
-        processing.
+        result. Partial results will be sent as soon as they are ready. A final
+        result will be sent exactly once, and the stream will be closed then. If a
+        session requires a wakeword, see `WakewordResult` for which results are
+        sent. The ASRResult in the final message maybe used in the UpdateSession
+        method for further dialog processing.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
