@@ -3,7 +3,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -69,7 +69,7 @@ class ListModelsResponse(_message.Message):
     __slots__ = ("models",)
     MODELS_FIELD_NUMBER: _ClassVar[int]
     models: _containers.RepeatedCompositeFieldContainer[ModelInfo]
-    def __init__(self, models: _Optional[_Iterable[_Union[ModelInfo, _Mapping]]] = ...) -> None: ...
+    def __init__(self, models: _Optional[_Iterable[_Union[ModelInfo, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class StreamingSynthesizeRequest(_message.Message):
     __slots__ = ("config", "text")
@@ -77,13 +77,13 @@ class StreamingSynthesizeRequest(_message.Message):
     TEXT_FIELD_NUMBER: _ClassVar[int]
     config: SynthesisConfig
     text: SynthesisText
-    def __init__(self, config: _Optional[_Union[SynthesisConfig, _Mapping]] = ..., text: _Optional[_Union[SynthesisText, _Mapping]] = ...) -> None: ...
+    def __init__(self, config: _Optional[_Union[SynthesisConfig, _Mapping[_Any, _Any]]] = ..., text: _Optional[_Union[SynthesisText, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StreamingSynthesizeResponse(_message.Message):
     __slots__ = ("audio",)
     AUDIO_FIELD_NUMBER: _ClassVar[int]
     audio: SynthesizedAudio
-    def __init__(self, audio: _Optional[_Union[SynthesizedAudio, _Mapping]] = ...) -> None: ...
+    def __init__(self, audio: _Optional[_Union[SynthesizedAudio, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class ModelInfo(_message.Message):
     __slots__ = ("id", "name", "attributes")
@@ -93,7 +93,7 @@ class ModelInfo(_message.Message):
     id: str
     name: str
     attributes: ModelAttributes
-    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., attributes: _Optional[_Union[ModelAttributes, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., attributes: _Optional[_Union[ModelAttributes, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class ModelAttributes(_message.Message):
     __slots__ = ("language", "phone_set", "native_audio_format", "supported_features", "speakers")
@@ -107,7 +107,7 @@ class ModelAttributes(_message.Message):
     native_audio_format: AudioFormat
     supported_features: ModelFeatures
     speakers: _containers.RepeatedCompositeFieldContainer[SpeakerInfo]
-    def __init__(self, language: _Optional[str] = ..., phone_set: _Optional[_Union[PhoneSet, str]] = ..., native_audio_format: _Optional[_Union[AudioFormat, _Mapping]] = ..., supported_features: _Optional[_Union[ModelFeatures, _Mapping]] = ..., speakers: _Optional[_Iterable[_Union[SpeakerInfo, _Mapping]]] = ...) -> None: ...
+    def __init__(self, language: _Optional[str] = ..., phone_set: _Optional[_Union[PhoneSet, str]] = ..., native_audio_format: _Optional[_Union[AudioFormat, _Mapping[_Any, _Any]]] = ..., supported_features: _Optional[_Union[ModelFeatures, _Mapping[_Any, _Any]]] = ..., speakers: _Optional[_Iterable[_Union[SpeakerInfo, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class ModelFeatures(_message.Message):
     __slots__ = ("speech_rate", "variation_scale")
@@ -127,7 +127,7 @@ class SpeakerInfo(_message.Message):
     name: str
     description: str
     attributes: SpeakerAttributes
-    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., description: _Optional[str] = ..., attributes: _Optional[_Union[SpeakerAttributes, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., description: _Optional[str] = ..., attributes: _Optional[_Union[SpeakerAttributes, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class SpeakerAttributes(_message.Message):
     __slots__ = ("language",)
@@ -147,7 +147,7 @@ class SynthesisConfig(_message.Message):
     audio_format: AudioFormat
     speech_rate: float
     variation_scale: float
-    def __init__(self, model_id: _Optional[str] = ..., speaker_id: _Optional[str] = ..., audio_format: _Optional[_Union[AudioFormat, _Mapping]] = ..., speech_rate: _Optional[float] = ..., variation_scale: _Optional[float] = ...) -> None: ...
+    def __init__(self, model_id: _Optional[str] = ..., speaker_id: _Optional[str] = ..., audio_format: _Optional[_Union[AudioFormat, _Mapping[_Any, _Any]]] = ..., speech_rate: _Optional[float] = ..., variation_scale: _Optional[float] = ...) -> None: ...
 
 class AudioFormat(_message.Message):
     __slots__ = ("sample_rate", "channels", "bit_depth", "codec", "encoding", "byte_order")

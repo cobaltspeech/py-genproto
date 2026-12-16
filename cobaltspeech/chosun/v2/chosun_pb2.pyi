@@ -2,7 +2,7 @@ from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -26,7 +26,7 @@ class ListModelsResponse(_message.Message):
     MODELS_FIELD_NUMBER: _ClassVar[int]
     domain_sets: _containers.RepeatedCompositeFieldContainer[DomainInfo]
     models: _containers.RepeatedCompositeFieldContainer[ModelInfo]
-    def __init__(self, domain_sets: _Optional[_Iterable[_Union[DomainInfo, _Mapping]]] = ..., models: _Optional[_Iterable[_Union[ModelInfo, _Mapping]]] = ...) -> None: ...
+    def __init__(self, domain_sets: _Optional[_Iterable[_Union[DomainInfo, _Mapping[_Any, _Any]]]] = ..., models: _Optional[_Iterable[_Union[ModelInfo, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class DomainInfo(_message.Message):
     __slots__ = ("id", "name", "domains")
@@ -80,13 +80,13 @@ class ParseRequest(_message.Message):
     context_features: _containers.ScalarMap[str, float]
     intent_whitelist: _containers.RepeatedScalarFieldContainer[str]
     expected_entities: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, model_id: _Optional[str] = ..., domain: _Optional[str] = ..., text: _Optional[str] = ..., nbest: _Optional[_Union[NBest, _Mapping]] = ..., cnet: _Optional[_Union[CNet, _Mapping]] = ..., nbest_tokens: _Optional[_Union[NBestTokens, _Mapping]] = ..., context_features: _Optional[_Mapping[str, float]] = ..., intent_whitelist: _Optional[_Iterable[str]] = ..., expected_entities: _Optional[_Iterable[str]] = ...) -> None: ...
+    def __init__(self, model_id: _Optional[str] = ..., domain: _Optional[str] = ..., text: _Optional[str] = ..., nbest: _Optional[_Union[NBest, _Mapping[_Any, _Any]]] = ..., cnet: _Optional[_Union[CNet, _Mapping[_Any, _Any]]] = ..., nbest_tokens: _Optional[_Union[NBestTokens, _Mapping[_Any, _Any]]] = ..., context_features: _Optional[_Mapping[str, float]] = ..., intent_whitelist: _Optional[_Iterable[str]] = ..., expected_entities: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class NBest(_message.Message):
     __slots__ = ("hypotheses",)
     HYPOTHESES_FIELD_NUMBER: _ClassVar[int]
     hypotheses: _containers.RepeatedCompositeFieldContainer[Hypothesis]
-    def __init__(self, hypotheses: _Optional[_Iterable[_Union[Hypothesis, _Mapping]]] = ...) -> None: ...
+    def __init__(self, hypotheses: _Optional[_Iterable[_Union[Hypothesis, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class Hypothesis(_message.Message):
     __slots__ = ("text", "confidence")
@@ -100,7 +100,7 @@ class NBestTokens(_message.Message):
     __slots__ = ("hypotheses",)
     HYPOTHESES_FIELD_NUMBER: _ClassVar[int]
     hypotheses: _containers.RepeatedCompositeFieldContainer[TokenHypothesis]
-    def __init__(self, hypotheses: _Optional[_Iterable[_Union[TokenHypothesis, _Mapping]]] = ...) -> None: ...
+    def __init__(self, hypotheses: _Optional[_Iterable[_Union[TokenHypothesis, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class TokenHypothesis(_message.Message):
     __slots__ = ("tokens", "confidence")
@@ -108,19 +108,19 @@ class TokenHypothesis(_message.Message):
     CONFIDENCE_FIELD_NUMBER: _ClassVar[int]
     tokens: _containers.RepeatedCompositeFieldContainer[CNetArc]
     confidence: float
-    def __init__(self, tokens: _Optional[_Iterable[_Union[CNetArc, _Mapping]]] = ..., confidence: _Optional[float] = ...) -> None: ...
+    def __init__(self, tokens: _Optional[_Iterable[_Union[CNetArc, _Mapping[_Any, _Any]]]] = ..., confidence: _Optional[float] = ...) -> None: ...
 
 class CNet(_message.Message):
     __slots__ = ("links",)
     LINKS_FIELD_NUMBER: _ClassVar[int]
     links: _containers.RepeatedCompositeFieldContainer[CNetLink]
-    def __init__(self, links: _Optional[_Iterable[_Union[CNetLink, _Mapping]]] = ...) -> None: ...
+    def __init__(self, links: _Optional[_Iterable[_Union[CNetLink, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class CNetLink(_message.Message):
     __slots__ = ("arcs",)
     ARCS_FIELD_NUMBER: _ClassVar[int]
     arcs: _containers.RepeatedCompositeFieldContainer[CNetArc]
-    def __init__(self, arcs: _Optional[_Iterable[_Union[CNetArc, _Mapping]]] = ...) -> None: ...
+    def __init__(self, arcs: _Optional[_Iterable[_Union[CNetArc, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class CNetArc(_message.Message):
     __slots__ = ("word", "confidence")
@@ -134,7 +134,7 @@ class ParseResponse(_message.Message):
     __slots__ = ("intents",)
     INTENTS_FIELD_NUMBER: _ClassVar[int]
     intents: _containers.RepeatedCompositeFieldContainer[Intent]
-    def __init__(self, intents: _Optional[_Iterable[_Union[Intent, _Mapping]]] = ...) -> None: ...
+    def __init__(self, intents: _Optional[_Iterable[_Union[Intent, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class Intent(_message.Message):
     __slots__ = ("domain", "id", "confidence", "entities", "text")
@@ -148,7 +148,7 @@ class Intent(_message.Message):
     confidence: float
     entities: _containers.RepeatedCompositeFieldContainer[Entity]
     text: str
-    def __init__(self, domain: _Optional[str] = ..., id: _Optional[str] = ..., confidence: _Optional[float] = ..., entities: _Optional[_Iterable[_Union[Entity, _Mapping]]] = ..., text: _Optional[str] = ...) -> None: ...
+    def __init__(self, domain: _Optional[str] = ..., id: _Optional[str] = ..., confidence: _Optional[float] = ..., entities: _Optional[_Iterable[_Union[Entity, _Mapping[_Any, _Any]]]] = ..., text: _Optional[str] = ...) -> None: ...
 
 class Entity(_message.Message):
     __slots__ = ("id", "value", "start", "end", "confidence")

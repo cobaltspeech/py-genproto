@@ -2,7 +2,7 @@ from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -24,7 +24,7 @@ class ListModelsResponse(_message.Message):
     __slots__ = ("models",)
     MODELS_FIELD_NUMBER: _ClassVar[int]
     models: _containers.RepeatedCompositeFieldContainer[ModelInfo]
-    def __init__(self, models: _Optional[_Iterable[_Union[ModelInfo, _Mapping]]] = ...) -> None: ...
+    def __init__(self, models: _Optional[_Iterable[_Union[ModelInfo, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class RedactTextRequest(_message.Message):
     __slots__ = ("config", "text")
@@ -32,7 +32,7 @@ class RedactTextRequest(_message.Message):
     TEXT_FIELD_NUMBER: _ClassVar[int]
     config: RedactionConfig
     text: str
-    def __init__(self, config: _Optional[_Union[RedactionConfig, _Mapping]] = ..., text: _Optional[str] = ...) -> None: ...
+    def __init__(self, config: _Optional[_Union[RedactionConfig, _Mapping[_Any, _Any]]] = ..., text: _Optional[str] = ...) -> None: ...
 
 class RedactTextResponse(_message.Message):
     __slots__ = ("text", "redacted_tokens")
@@ -40,7 +40,7 @@ class RedactTextResponse(_message.Message):
     REDACTED_TOKENS_FIELD_NUMBER: _ClassVar[int]
     text: str
     redacted_tokens: _containers.RepeatedCompositeFieldContainer[RedactedToken]
-    def __init__(self, text: _Optional[str] = ..., redacted_tokens: _Optional[_Iterable[_Union[RedactedToken, _Mapping]]] = ...) -> None: ...
+    def __init__(self, text: _Optional[str] = ..., redacted_tokens: _Optional[_Iterable[_Union[RedactedToken, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class RedactTranscriptRequest(_message.Message):
     __slots__ = ("config", "transcript")
@@ -48,13 +48,13 @@ class RedactTranscriptRequest(_message.Message):
     TRANSCRIPT_FIELD_NUMBER: _ClassVar[int]
     config: RedactionConfig
     transcript: Transcript
-    def __init__(self, config: _Optional[_Union[RedactionConfig, _Mapping]] = ..., transcript: _Optional[_Union[Transcript, _Mapping]] = ...) -> None: ...
+    def __init__(self, config: _Optional[_Union[RedactionConfig, _Mapping[_Any, _Any]]] = ..., transcript: _Optional[_Union[Transcript, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class RedactTranscriptResponse(_message.Message):
     __slots__ = ("transcript",)
     TRANSCRIPT_FIELD_NUMBER: _ClassVar[int]
     transcript: Transcript
-    def __init__(self, transcript: _Optional[_Union[Transcript, _Mapping]] = ...) -> None: ...
+    def __init__(self, transcript: _Optional[_Union[Transcript, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StreamingRedactTranscribedAudioRequest(_message.Message):
     __slots__ = ("config", "audio")
@@ -62,7 +62,7 @@ class StreamingRedactTranscribedAudioRequest(_message.Message):
     AUDIO_FIELD_NUMBER: _ClassVar[int]
     config: RedactTranscribedAudioConfig
     audio: bytes
-    def __init__(self, config: _Optional[_Union[RedactTranscribedAudioConfig, _Mapping]] = ..., audio: _Optional[bytes] = ...) -> None: ...
+    def __init__(self, config: _Optional[_Union[RedactTranscribedAudioConfig, _Mapping[_Any, _Any]]] = ..., audio: _Optional[bytes] = ...) -> None: ...
 
 class StreamingRedactTranscribedAudioResponse(_message.Message):
     __slots__ = ("utterance", "audio")
@@ -70,7 +70,7 @@ class StreamingRedactTranscribedAudioResponse(_message.Message):
     AUDIO_FIELD_NUMBER: _ClassVar[int]
     utterance: Utterance
     audio: bytes
-    def __init__(self, utterance: _Optional[_Union[Utterance, _Mapping]] = ..., audio: _Optional[bytes] = ...) -> None: ...
+    def __init__(self, utterance: _Optional[_Union[Utterance, _Mapping[_Any, _Any]]] = ..., audio: _Optional[bytes] = ...) -> None: ...
 
 class StreamingTranscribeAndRedactRequest(_message.Message):
     __slots__ = ("config", "audio")
@@ -78,7 +78,7 @@ class StreamingTranscribeAndRedactRequest(_message.Message):
     AUDIO_FIELD_NUMBER: _ClassVar[int]
     config: TranscribeAndRedactConfig
     audio: bytes
-    def __init__(self, config: _Optional[_Union[TranscribeAndRedactConfig, _Mapping]] = ..., audio: _Optional[bytes] = ...) -> None: ...
+    def __init__(self, config: _Optional[_Union[TranscribeAndRedactConfig, _Mapping[_Any, _Any]]] = ..., audio: _Optional[bytes] = ...) -> None: ...
 
 class StreamingTranscribeAndRedactResponse(_message.Message):
     __slots__ = ("utterance", "audio")
@@ -86,7 +86,7 @@ class StreamingTranscribeAndRedactResponse(_message.Message):
     AUDIO_FIELD_NUMBER: _ClassVar[int]
     utterance: TranscribeAndRedactUtterance
     audio: bytes
-    def __init__(self, utterance: _Optional[_Union[TranscribeAndRedactUtterance, _Mapping]] = ..., audio: _Optional[bytes] = ...) -> None: ...
+    def __init__(self, utterance: _Optional[_Union[TranscribeAndRedactUtterance, _Mapping[_Any, _Any]]] = ..., audio: _Optional[bytes] = ...) -> None: ...
 
 class ModelInfo(_message.Message):
     __slots__ = ("id", "name", "redaction_classes")
@@ -104,7 +104,7 @@ class RedactTranscribedAudioConfig(_message.Message):
     TRANSCRIPT_FIELD_NUMBER: _ClassVar[int]
     redaction_config: RedactionConfig
     transcript: Transcript
-    def __init__(self, redaction_config: _Optional[_Union[RedactionConfig, _Mapping]] = ..., transcript: _Optional[_Union[Transcript, _Mapping]] = ...) -> None: ...
+    def __init__(self, redaction_config: _Optional[_Union[RedactionConfig, _Mapping[_Any, _Any]]] = ..., transcript: _Optional[_Union[Transcript, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class TranscribeAndRedactConfig(_message.Message):
     __slots__ = ("redaction_config", "enable_unredacted_transcript")
@@ -112,7 +112,7 @@ class TranscribeAndRedactConfig(_message.Message):
     ENABLE_UNREDACTED_TRANSCRIPT_FIELD_NUMBER: _ClassVar[int]
     redaction_config: RedactionConfig
     enable_unredacted_transcript: bool
-    def __init__(self, redaction_config: _Optional[_Union[RedactionConfig, _Mapping]] = ..., enable_unredacted_transcript: _Optional[bool] = ...) -> None: ...
+    def __init__(self, redaction_config: _Optional[_Union[RedactionConfig, _Mapping[_Any, _Any]]] = ..., enable_unredacted_transcript: _Optional[bool] = ...) -> None: ...
 
 class CustomClass(_message.Message):
     __slots__ = ("redaction_class", "pattern")
@@ -136,13 +136,13 @@ class RedactionConfig(_message.Message):
     custom_classes: _containers.RepeatedCompositeFieldContainer[CustomClass]
     custom_unredacted_classes: _containers.RepeatedCompositeFieldContainer[CustomClass]
     disabled_classes: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, model_id: _Optional[str] = ..., redaction_classes: _Optional[_Iterable[str]] = ..., disable_streaming: _Optional[bool] = ..., custom_classes: _Optional[_Iterable[_Union[CustomClass, _Mapping]]] = ..., custom_unredacted_classes: _Optional[_Iterable[_Union[CustomClass, _Mapping]]] = ..., disabled_classes: _Optional[_Iterable[str]] = ...) -> None: ...
+    def __init__(self, model_id: _Optional[str] = ..., redaction_classes: _Optional[_Iterable[str]] = ..., disable_streaming: _Optional[bool] = ..., custom_classes: _Optional[_Iterable[_Union[CustomClass, _Mapping[_Any, _Any]]]] = ..., custom_unredacted_classes: _Optional[_Iterable[_Union[CustomClass, _Mapping[_Any, _Any]]]] = ..., disabled_classes: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class Transcript(_message.Message):
     __slots__ = ("utterances",)
     UTTERANCES_FIELD_NUMBER: _ClassVar[int]
     utterances: _containers.RepeatedCompositeFieldContainer[Utterance]
-    def __init__(self, utterances: _Optional[_Iterable[_Union[Utterance, _Mapping]]] = ...) -> None: ...
+    def __init__(self, utterances: _Optional[_Iterable[_Union[Utterance, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class TranscribeAndRedactUtterance(_message.Message):
     __slots__ = ("redacted", "unredacted")
@@ -150,7 +150,7 @@ class TranscribeAndRedactUtterance(_message.Message):
     UNREDACTED_FIELD_NUMBER: _ClassVar[int]
     redacted: Utterance
     unredacted: Utterance
-    def __init__(self, redacted: _Optional[_Union[Utterance, _Mapping]] = ..., unredacted: _Optional[_Union[Utterance, _Mapping]] = ...) -> None: ...
+    def __init__(self, redacted: _Optional[_Union[Utterance, _Mapping[_Any, _Any]]] = ..., unredacted: _Optional[_Union[Utterance, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class Utterance(_message.Message):
     __slots__ = ("audio_channel", "start_time_ms", "duration_ms", "asr_confidence", "words")
@@ -164,7 +164,7 @@ class Utterance(_message.Message):
     duration_ms: int
     asr_confidence: float
     words: _containers.RepeatedCompositeFieldContainer[Word]
-    def __init__(self, audio_channel: _Optional[int] = ..., start_time_ms: _Optional[int] = ..., duration_ms: _Optional[int] = ..., asr_confidence: _Optional[float] = ..., words: _Optional[_Iterable[_Union[Word, _Mapping]]] = ...) -> None: ...
+    def __init__(self, audio_channel: _Optional[int] = ..., start_time_ms: _Optional[int] = ..., duration_ms: _Optional[int] = ..., asr_confidence: _Optional[float] = ..., words: _Optional[_Iterable[_Union[Word, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class Word(_message.Message):
     __slots__ = ("text", "asr_confidence", "start_time_ms", "duration_ms", "is_redacted", "redaction_class", "redaction_confidence")

@@ -6,7 +6,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -73,7 +73,7 @@ class ListModelsResponse(_message.Message):
     __slots__ = ("models",)
     MODELS_FIELD_NUMBER: _ClassVar[int]
     models: _containers.RepeatedCompositeFieldContainer[ModelInfo]
-    def __init__(self, models: _Optional[_Iterable[_Union[ModelInfo, _Mapping]]] = ...) -> None: ...
+    def __init__(self, models: _Optional[_Iterable[_Union[ModelInfo, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class CreateSessionRequest(_message.Message):
     __slots__ = ("model_id", "wakeword", "metadata", "input_audio_format", "output_audio_format")
@@ -87,19 +87,19 @@ class CreateSessionRequest(_message.Message):
     metadata: SessionMetadata
     input_audio_format: AudioFormat
     output_audio_format: AudioFormat
-    def __init__(self, model_id: _Optional[str] = ..., wakeword: _Optional[str] = ..., metadata: _Optional[_Union[SessionMetadata, _Mapping]] = ..., input_audio_format: _Optional[_Union[AudioFormat, _Mapping]] = ..., output_audio_format: _Optional[_Union[AudioFormat, _Mapping]] = ...) -> None: ...
+    def __init__(self, model_id: _Optional[str] = ..., wakeword: _Optional[str] = ..., metadata: _Optional[_Union[SessionMetadata, _Mapping[_Any, _Any]]] = ..., input_audio_format: _Optional[_Union[AudioFormat, _Mapping[_Any, _Any]]] = ..., output_audio_format: _Optional[_Union[AudioFormat, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class CreateSessionResponse(_message.Message):
     __slots__ = ("session_output",)
     SESSION_OUTPUT_FIELD_NUMBER: _ClassVar[int]
     session_output: SessionOutput
-    def __init__(self, session_output: _Optional[_Union[SessionOutput, _Mapping]] = ...) -> None: ...
+    def __init__(self, session_output: _Optional[_Union[SessionOutput, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class DeleteSessionRequest(_message.Message):
     __slots__ = ("token_data",)
     TOKEN_DATA_FIELD_NUMBER: _ClassVar[int]
     token_data: TokenData
-    def __init__(self, token_data: _Optional[_Union[TokenData, _Mapping]] = ...) -> None: ...
+    def __init__(self, token_data: _Optional[_Union[TokenData, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class DeleteSessionResponse(_message.Message):
     __slots__ = ()
@@ -109,13 +109,13 @@ class UpdateSessionRequest(_message.Message):
     __slots__ = ("session_input",)
     SESSION_INPUT_FIELD_NUMBER: _ClassVar[int]
     session_input: SessionInput
-    def __init__(self, session_input: _Optional[_Union[SessionInput, _Mapping]] = ...) -> None: ...
+    def __init__(self, session_input: _Optional[_Union[SessionInput, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class UpdateSessionResponse(_message.Message):
     __slots__ = ("session_output",)
     SESSION_OUTPUT_FIELD_NUMBER: _ClassVar[int]
     session_output: SessionOutput
-    def __init__(self, session_output: _Optional[_Union[SessionOutput, _Mapping]] = ...) -> None: ...
+    def __init__(self, session_output: _Optional[_Union[SessionOutput, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StreamTTSRequest(_message.Message):
     __slots__ = ("reply_action", "token", "synthesis_config")
@@ -125,7 +125,7 @@ class StreamTTSRequest(_message.Message):
     reply_action: ReplyAction
     token: TokenData
     synthesis_config: _voicegen_pb2.SynthesisConfig
-    def __init__(self, reply_action: _Optional[_Union[ReplyAction, _Mapping]] = ..., token: _Optional[_Union[TokenData, _Mapping]] = ..., synthesis_config: _Optional[_Union[_voicegen_pb2.SynthesisConfig, _Mapping]] = ...) -> None: ...
+    def __init__(self, reply_action: _Optional[_Union[ReplyAction, _Mapping[_Any, _Any]]] = ..., token: _Optional[_Union[TokenData, _Mapping[_Any, _Any]]] = ..., synthesis_config: _Optional[_Union[_voicegen_pb2.SynthesisConfig, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StreamTTSResponse(_message.Message):
     __slots__ = ("audio",)
@@ -147,7 +147,7 @@ class ModelInfo(_message.Message):
     asr_sample_rate: int
     tts_sample_rate: int
     tts_model_attributes: _containers.RepeatedCompositeFieldContainer[_voicegen_pb2.ModelAttributes]
-    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., language: _Optional[str] = ..., asr_sample_rate: _Optional[int] = ..., tts_sample_rate: _Optional[int] = ..., tts_model_attributes: _Optional[_Iterable[_Union[_voicegen_pb2.ModelAttributes, _Mapping]]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., language: _Optional[str] = ..., asr_sample_rate: _Optional[int] = ..., tts_sample_rate: _Optional[int] = ..., tts_model_attributes: _Optional[_Iterable[_Union[_voicegen_pb2.ModelAttributes, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class SessionInput(_message.Message):
     __slots__ = ("token", "text", "asr", "cmd", "story")
@@ -161,7 +161,7 @@ class SessionInput(_message.Message):
     asr: ASRResult
     cmd: CommandResult
     story: SetStory
-    def __init__(self, token: _Optional[_Union[TokenData, _Mapping]] = ..., text: _Optional[_Union[TextInput, _Mapping]] = ..., asr: _Optional[_Union[ASRResult, _Mapping]] = ..., cmd: _Optional[_Union[CommandResult, _Mapping]] = ..., story: _Optional[_Union[SetStory, _Mapping]] = ...) -> None: ...
+    def __init__(self, token: _Optional[_Union[TokenData, _Mapping[_Any, _Any]]] = ..., text: _Optional[_Union[TextInput, _Mapping[_Any, _Any]]] = ..., asr: _Optional[_Union[ASRResult, _Mapping[_Any, _Any]]] = ..., cmd: _Optional[_Union[CommandResult, _Mapping[_Any, _Any]]] = ..., story: _Optional[_Union[SetStory, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class TokenData(_message.Message):
     __slots__ = ("data", "id", "metadata")
@@ -217,7 +217,7 @@ class SessionOutput(_message.Message):
     ACTION_LIST_FIELD_NUMBER: _ClassVar[int]
     token: TokenData
     action_list: _containers.RepeatedCompositeFieldContainer[ActionData]
-    def __init__(self, token: _Optional[_Union[TokenData, _Mapping]] = ..., action_list: _Optional[_Iterable[_Union[ActionData, _Mapping]]] = ...) -> None: ...
+    def __init__(self, token: _Optional[_Union[TokenData, _Mapping[_Any, _Any]]] = ..., action_list: _Optional[_Iterable[_Union[ActionData, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class ActionData(_message.Message):
     __slots__ = ("input", "command", "reply", "transcribe")
@@ -229,7 +229,7 @@ class ActionData(_message.Message):
     command: CommandAction
     reply: ReplyAction
     transcribe: TranscribeAction
-    def __init__(self, input: _Optional[_Union[WaitForUserAction, _Mapping]] = ..., command: _Optional[_Union[CommandAction, _Mapping]] = ..., reply: _Optional[_Union[ReplyAction, _Mapping]] = ..., transcribe: _Optional[_Union[TranscribeAction, _Mapping]] = ...) -> None: ...
+    def __init__(self, input: _Optional[_Union[WaitForUserAction, _Mapping[_Any, _Any]]] = ..., command: _Optional[_Union[CommandAction, _Mapping[_Any, _Any]]] = ..., reply: _Optional[_Union[ReplyAction, _Mapping[_Any, _Any]]] = ..., transcribe: _Optional[_Union[TranscribeAction, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class WaitForUserAction(_message.Message):
     __slots__ = ("requires_wake_word", "immediate")
@@ -254,7 +254,7 @@ class CommandAction(_message.Message):
     id: str
     input_parameters: _containers.ScalarMap[str, str]
     nlu_result: _chosun_pb2.ParseResponse
-    def __init__(self, id: _Optional[str] = ..., input_parameters: _Optional[_Mapping[str, str]] = ..., nlu_result: _Optional[_Union[_chosun_pb2.ParseResponse, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., input_parameters: _Optional[_Mapping[str, str]] = ..., nlu_result: _Optional[_Union[_chosun_pb2.ParseResponse, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class ReplyAction(_message.Message):
     __slots__ = ("text", "luna_model", "reply_id")
@@ -282,13 +282,13 @@ class StreamASRRequest(_message.Message):
     AUDIO_FIELD_NUMBER: _ClassVar[int]
     token: TokenData
     audio: bytes
-    def __init__(self, token: _Optional[_Union[TokenData, _Mapping]] = ..., audio: _Optional[bytes] = ...) -> None: ...
+    def __init__(self, token: _Optional[_Union[TokenData, _Mapping[_Any, _Any]]] = ..., audio: _Optional[bytes] = ...) -> None: ...
 
 class StreamASRResponse(_message.Message):
     __slots__ = ("asr_result",)
     ASR_RESULT_FIELD_NUMBER: _ClassVar[int]
     asr_result: ASRResult
-    def __init__(self, asr_result: _Optional[_Union[ASRResult, _Mapping]] = ...) -> None: ...
+    def __init__(self, asr_result: _Optional[_Union[ASRResult, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StreamASRWithPartialsRequest(_message.Message):
     __slots__ = ("token", "audio")
@@ -296,7 +296,7 @@ class StreamASRWithPartialsRequest(_message.Message):
     AUDIO_FIELD_NUMBER: _ClassVar[int]
     token: TokenData
     audio: bytes
-    def __init__(self, token: _Optional[_Union[TokenData, _Mapping]] = ..., audio: _Optional[bytes] = ...) -> None: ...
+    def __init__(self, token: _Optional[_Union[TokenData, _Mapping[_Any, _Any]]] = ..., audio: _Optional[bytes] = ...) -> None: ...
 
 class StreamASRWithPartialsResponse(_message.Message):
     __slots__ = ("partial_result", "asr_result", "wakeword_result")
@@ -306,7 +306,7 @@ class StreamASRWithPartialsResponse(_message.Message):
     partial_result: _cubic_pb2.RecognitionResult
     asr_result: ASRResult
     wakeword_result: WakewordResult
-    def __init__(self, partial_result: _Optional[_Union[_cubic_pb2.RecognitionResult, _Mapping]] = ..., asr_result: _Optional[_Union[ASRResult, _Mapping]] = ..., wakeword_result: _Optional[_Union[WakewordResult, _Mapping]] = ...) -> None: ...
+    def __init__(self, partial_result: _Optional[_Union[_cubic_pb2.RecognitionResult, _Mapping[_Any, _Any]]] = ..., asr_result: _Optional[_Union[ASRResult, _Mapping[_Any, _Any]]] = ..., wakeword_result: _Optional[_Union[WakewordResult, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class ASRResult(_message.Message):
     __slots__ = ("text", "confidence", "timed_out", "cubic_result")
@@ -318,7 +318,7 @@ class ASRResult(_message.Message):
     confidence: float
     timed_out: bool
     cubic_result: _cubic_pb2.RecognitionResult
-    def __init__(self, text: _Optional[str] = ..., confidence: _Optional[float] = ..., timed_out: _Optional[bool] = ..., cubic_result: _Optional[_Union[_cubic_pb2.RecognitionResult, _Mapping]] = ...) -> None: ...
+    def __init__(self, text: _Optional[str] = ..., confidence: _Optional[float] = ..., timed_out: _Optional[bool] = ..., cubic_result: _Optional[_Union[_cubic_pb2.RecognitionResult, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class WakewordResult(_message.Message):
     __slots__ = ("timestamp_ms", "confidence", "is_accepted", "metadata")
@@ -338,7 +338,7 @@ class TranscribeRequest(_message.Message):
     AUDIO_FIELD_NUMBER: _ClassVar[int]
     action: TranscribeAction
     audio: bytes
-    def __init__(self, action: _Optional[_Union[TranscribeAction, _Mapping]] = ..., audio: _Optional[bytes] = ...) -> None: ...
+    def __init__(self, action: _Optional[_Union[TranscribeAction, _Mapping[_Any, _Any]]] = ..., audio: _Optional[bytes] = ...) -> None: ...
 
 class TranscribeResponse(_message.Message):
     __slots__ = ("text", "confidence", "is_partial", "cubic_result")
@@ -350,7 +350,7 @@ class TranscribeResponse(_message.Message):
     confidence: float
     is_partial: bool
     cubic_result: _cubic_pb2.RecognitionResult
-    def __init__(self, text: _Optional[str] = ..., confidence: _Optional[float] = ..., is_partial: _Optional[bool] = ..., cubic_result: _Optional[_Union[_cubic_pb2.RecognitionResult, _Mapping]] = ...) -> None: ...
+    def __init__(self, text: _Optional[str] = ..., confidence: _Optional[float] = ..., is_partial: _Optional[bool] = ..., cubic_result: _Optional[_Union[_cubic_pb2.RecognitionResult, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class SessionMetadata(_message.Message):
     __slots__ = ("custom_metadata", "storage_file_prefix")

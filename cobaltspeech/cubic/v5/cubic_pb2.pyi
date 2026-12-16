@@ -3,7 +3,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -62,7 +62,7 @@ class ListModelsResponse(_message.Message):
     __slots__ = ("models",)
     MODELS_FIELD_NUMBER: _ClassVar[int]
     models: _containers.RepeatedCompositeFieldContainer[Model]
-    def __init__(self, models: _Optional[_Iterable[_Union[Model, _Mapping]]] = ...) -> None: ...
+    def __init__(self, models: _Optional[_Iterable[_Union[Model, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class StreamingRecognizeRequest(_message.Message):
     __slots__ = ("config", "audio")
@@ -70,7 +70,7 @@ class StreamingRecognizeRequest(_message.Message):
     AUDIO_FIELD_NUMBER: _ClassVar[int]
     config: RecognitionConfig
     audio: RecognitionAudio
-    def __init__(self, config: _Optional[_Union[RecognitionConfig, _Mapping]] = ..., audio: _Optional[_Union[RecognitionAudio, _Mapping]] = ...) -> None: ...
+    def __init__(self, config: _Optional[_Union[RecognitionConfig, _Mapping[_Any, _Any]]] = ..., audio: _Optional[_Union[RecognitionAudio, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StreamingRecognizeResponse(_message.Message):
     __slots__ = ("result", "error")
@@ -78,7 +78,7 @@ class StreamingRecognizeResponse(_message.Message):
     ERROR_FIELD_NUMBER: _ClassVar[int]
     result: RecognitionResult
     error: RecognitionError
-    def __init__(self, result: _Optional[_Union[RecognitionResult, _Mapping]] = ..., error: _Optional[_Union[RecognitionError, _Mapping]] = ...) -> None: ...
+    def __init__(self, result: _Optional[_Union[RecognitionResult, _Mapping[_Any, _Any]]] = ..., error: _Optional[_Union[RecognitionError, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class CompileContextRequest(_message.Message):
     __slots__ = ("model_id", "token", "phrases")
@@ -88,13 +88,13 @@ class CompileContextRequest(_message.Message):
     model_id: str
     token: str
     phrases: _containers.RepeatedCompositeFieldContainer[ContextPhrase]
-    def __init__(self, model_id: _Optional[str] = ..., token: _Optional[str] = ..., phrases: _Optional[_Iterable[_Union[ContextPhrase, _Mapping]]] = ...) -> None: ...
+    def __init__(self, model_id: _Optional[str] = ..., token: _Optional[str] = ..., phrases: _Optional[_Iterable[_Union[ContextPhrase, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class CompileContextResponse(_message.Message):
     __slots__ = ("context",)
     CONTEXT_FIELD_NUMBER: _ClassVar[int]
     context: CompiledContext
-    def __init__(self, context: _Optional[_Union[CompiledContext, _Mapping]] = ...) -> None: ...
+    def __init__(self, context: _Optional[_Union[CompiledContext, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class RecognitionConfig(_message.Message):
     __slots__ = ("model_id", "audio_format_raw", "audio_format_headered", "selected_audio_channels", "audio_time_offset_ms", "enable_word_details", "enable_confusion_network", "metadata", "context")
@@ -116,7 +116,7 @@ class RecognitionConfig(_message.Message):
     enable_confusion_network: bool
     metadata: RecognitionMetadata
     context: RecognitionContext
-    def __init__(self, model_id: _Optional[str] = ..., audio_format_raw: _Optional[_Union[AudioFormatRAW, _Mapping]] = ..., audio_format_headered: _Optional[_Union[AudioFormatHeadered, str]] = ..., selected_audio_channels: _Optional[_Iterable[int]] = ..., audio_time_offset_ms: _Optional[int] = ..., enable_word_details: _Optional[bool] = ..., enable_confusion_network: _Optional[bool] = ..., metadata: _Optional[_Union[RecognitionMetadata, _Mapping]] = ..., context: _Optional[_Union[RecognitionContext, _Mapping]] = ...) -> None: ...
+    def __init__(self, model_id: _Optional[str] = ..., audio_format_raw: _Optional[_Union[AudioFormatRAW, _Mapping[_Any, _Any]]] = ..., audio_format_headered: _Optional[_Union[AudioFormatHeadered, str]] = ..., selected_audio_channels: _Optional[_Iterable[int]] = ..., audio_time_offset_ms: _Optional[int] = ..., enable_word_details: _Optional[bool] = ..., enable_confusion_network: _Optional[bool] = ..., metadata: _Optional[_Union[RecognitionMetadata, _Mapping[_Any, _Any]]] = ..., context: _Optional[_Union[RecognitionContext, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class AudioFormatRAW(_message.Message):
     __slots__ = ("encoding", "bit_depth", "byte_order", "sample_rate", "channels")
@@ -144,7 +144,7 @@ class RecognitionContext(_message.Message):
     __slots__ = ("compiled",)
     COMPILED_FIELD_NUMBER: _ClassVar[int]
     compiled: _containers.RepeatedCompositeFieldContainer[CompiledContext]
-    def __init__(self, compiled: _Optional[_Iterable[_Union[CompiledContext, _Mapping]]] = ...) -> None: ...
+    def __init__(self, compiled: _Optional[_Iterable[_Union[CompiledContext, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class CompiledContext(_message.Message):
     __slots__ = ("data",)
@@ -174,7 +174,7 @@ class Model(_message.Message):
     id: str
     name: str
     attributes: ModelAttributes
-    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., attributes: _Optional[_Union[ModelAttributes, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., attributes: _Optional[_Union[ModelAttributes, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class ModelAttributes(_message.Message):
     __slots__ = ("sample_rate", "context_info")
@@ -182,7 +182,7 @@ class ModelAttributes(_message.Message):
     CONTEXT_INFO_FIELD_NUMBER: _ClassVar[int]
     sample_rate: int
     context_info: ContextInfo
-    def __init__(self, sample_rate: _Optional[int] = ..., context_info: _Optional[_Union[ContextInfo, _Mapping]] = ...) -> None: ...
+    def __init__(self, sample_rate: _Optional[int] = ..., context_info: _Optional[_Union[ContextInfo, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class ContextInfo(_message.Message):
     __slots__ = ("supports_context", "allowed_context_tokens")
@@ -202,7 +202,7 @@ class RecognitionResult(_message.Message):
     is_partial: bool
     cnet: RecognitionConfusionNetwork
     audio_channel: int
-    def __init__(self, alternatives: _Optional[_Iterable[_Union[RecognitionAlternative, _Mapping]]] = ..., is_partial: _Optional[bool] = ..., cnet: _Optional[_Union[RecognitionConfusionNetwork, _Mapping]] = ..., audio_channel: _Optional[int] = ...) -> None: ...
+    def __init__(self, alternatives: _Optional[_Iterable[_Union[RecognitionAlternative, _Mapping[_Any, _Any]]]] = ..., is_partial: _Optional[bool] = ..., cnet: _Optional[_Union[RecognitionConfusionNetwork, _Mapping[_Any, _Any]]] = ..., audio_channel: _Optional[int] = ...) -> None: ...
 
 class RecognitionError(_message.Message):
     __slots__ = ("message",)
@@ -224,7 +224,7 @@ class RecognitionAlternative(_message.Message):
     duration_ms: int
     confidence: float
     word_details: WordDetails
-    def __init__(self, transcript_formatted: _Optional[str] = ..., transcript_raw: _Optional[str] = ..., start_time_ms: _Optional[int] = ..., duration_ms: _Optional[int] = ..., confidence: _Optional[float] = ..., word_details: _Optional[_Union[WordDetails, _Mapping]] = ...) -> None: ...
+    def __init__(self, transcript_formatted: _Optional[str] = ..., transcript_raw: _Optional[str] = ..., start_time_ms: _Optional[int] = ..., duration_ms: _Optional[int] = ..., confidence: _Optional[float] = ..., word_details: _Optional[_Union[WordDetails, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class WordDetails(_message.Message):
     __slots__ = ("formatted", "raw")
@@ -232,7 +232,7 @@ class WordDetails(_message.Message):
     RAW_FIELD_NUMBER: _ClassVar[int]
     formatted: _containers.RepeatedCompositeFieldContainer[WordInfo]
     raw: _containers.RepeatedCompositeFieldContainer[WordInfo]
-    def __init__(self, formatted: _Optional[_Iterable[_Union[WordInfo, _Mapping]]] = ..., raw: _Optional[_Iterable[_Union[WordInfo, _Mapping]]] = ...) -> None: ...
+    def __init__(self, formatted: _Optional[_Iterable[_Union[WordInfo, _Mapping[_Any, _Any]]]] = ..., raw: _Optional[_Iterable[_Union[WordInfo, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class WordInfo(_message.Message):
     __slots__ = ("word", "confidence", "start_time_ms", "duration_ms")
@@ -250,7 +250,7 @@ class RecognitionConfusionNetwork(_message.Message):
     __slots__ = ("links",)
     LINKS_FIELD_NUMBER: _ClassVar[int]
     links: _containers.RepeatedCompositeFieldContainer[ConfusionNetworkLink]
-    def __init__(self, links: _Optional[_Iterable[_Union[ConfusionNetworkLink, _Mapping]]] = ...) -> None: ...
+    def __init__(self, links: _Optional[_Iterable[_Union[ConfusionNetworkLink, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class ConfusionNetworkLink(_message.Message):
     __slots__ = ("start_time_ms", "duration_ms", "arcs")
@@ -260,7 +260,7 @@ class ConfusionNetworkLink(_message.Message):
     start_time_ms: int
     duration_ms: int
     arcs: _containers.RepeatedCompositeFieldContainer[ConfusionNetworkArc]
-    def __init__(self, start_time_ms: _Optional[int] = ..., duration_ms: _Optional[int] = ..., arcs: _Optional[_Iterable[_Union[ConfusionNetworkArc, _Mapping]]] = ...) -> None: ...
+    def __init__(self, start_time_ms: _Optional[int] = ..., duration_ms: _Optional[int] = ..., arcs: _Optional[_Iterable[_Union[ConfusionNetworkArc, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class ConfusionNetworkArc(_message.Message):
     __slots__ = ("word", "confidence", "features")
@@ -270,7 +270,7 @@ class ConfusionNetworkArc(_message.Message):
     word: str
     confidence: float
     features: ConfusionNetworkArcFeatures
-    def __init__(self, word: _Optional[str] = ..., confidence: _Optional[float] = ..., features: _Optional[_Union[ConfusionNetworkArcFeatures, _Mapping]] = ...) -> None: ...
+    def __init__(self, word: _Optional[str] = ..., confidence: _Optional[float] = ..., features: _Optional[_Union[ConfusionNetworkArcFeatures, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class ConfusionNetworkArcFeatures(_message.Message):
     __slots__ = ("confidence",)

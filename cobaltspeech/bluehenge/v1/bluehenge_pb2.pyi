@@ -3,7 +3,7 @@ from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -17,91 +17,91 @@ class VersionResponse(_message.Message):
     DIATHEKE_VERSION_RESPONSE_FIELD_NUMBER: _ClassVar[int]
     bluehenge: str
     diatheke_version_response: _diatheke_pb2.VersionResponse
-    def __init__(self, bluehenge: _Optional[str] = ..., diatheke_version_response: _Optional[_Union[_diatheke_pb2.VersionResponse, _Mapping]] = ...) -> None: ...
+    def __init__(self, bluehenge: _Optional[str] = ..., diatheke_version_response: _Optional[_Union[_diatheke_pb2.VersionResponse, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class ListModelsRequest(_message.Message):
     __slots__ = ("diatheke_list_models_request",)
     DIATHEKE_LIST_MODELS_REQUEST_FIELD_NUMBER: _ClassVar[int]
     diatheke_list_models_request: _diatheke_pb2.ListModelsRequest
-    def __init__(self, diatheke_list_models_request: _Optional[_Union[_diatheke_pb2.ListModelsRequest, _Mapping]] = ...) -> None: ...
+    def __init__(self, diatheke_list_models_request: _Optional[_Union[_diatheke_pb2.ListModelsRequest, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class ListModelsResponse(_message.Message):
     __slots__ = ("diatheke_list_models_response",)
     DIATHEKE_LIST_MODELS_RESPONSE_FIELD_NUMBER: _ClassVar[int]
     diatheke_list_models_response: _diatheke_pb2.ListModelsResponse
-    def __init__(self, diatheke_list_models_response: _Optional[_Union[_diatheke_pb2.ListModelsResponse, _Mapping]] = ...) -> None: ...
+    def __init__(self, diatheke_list_models_response: _Optional[_Union[_diatheke_pb2.ListModelsResponse, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class CreateSessionRequest(_message.Message):
     __slots__ = ("diatheke_create_session_request",)
     DIATHEKE_CREATE_SESSION_REQUEST_FIELD_NUMBER: _ClassVar[int]
     diatheke_create_session_request: _diatheke_pb2.CreateSessionRequest
-    def __init__(self, diatheke_create_session_request: _Optional[_Union[_diatheke_pb2.CreateSessionRequest, _Mapping]] = ...) -> None: ...
+    def __init__(self, diatheke_create_session_request: _Optional[_Union[_diatheke_pb2.CreateSessionRequest, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class CreateSessionResponse(_message.Message):
     __slots__ = ("diatheke_create_session_response",)
     DIATHEKE_CREATE_SESSION_RESPONSE_FIELD_NUMBER: _ClassVar[int]
     diatheke_create_session_response: _diatheke_pb2.CreateSessionResponse
-    def __init__(self, diatheke_create_session_response: _Optional[_Union[_diatheke_pb2.CreateSessionResponse, _Mapping]] = ...) -> None: ...
+    def __init__(self, diatheke_create_session_response: _Optional[_Union[_diatheke_pb2.CreateSessionResponse, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class DeleteSessionRequest(_message.Message):
     __slots__ = ("diatheke_delete_session_request",)
     DIATHEKE_DELETE_SESSION_REQUEST_FIELD_NUMBER: _ClassVar[int]
     diatheke_delete_session_request: _diatheke_pb2.DeleteSessionRequest
-    def __init__(self, diatheke_delete_session_request: _Optional[_Union[_diatheke_pb2.DeleteSessionRequest, _Mapping]] = ...) -> None: ...
+    def __init__(self, diatheke_delete_session_request: _Optional[_Union[_diatheke_pb2.DeleteSessionRequest, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class DeleteSessionResponse(_message.Message):
     __slots__ = ("diatheke_delete_session_response",)
     DIATHEKE_DELETE_SESSION_RESPONSE_FIELD_NUMBER: _ClassVar[int]
     diatheke_delete_session_response: _diatheke_pb2.DeleteSessionResponse
-    def __init__(self, diatheke_delete_session_response: _Optional[_Union[_diatheke_pb2.DeleteSessionResponse, _Mapping]] = ...) -> None: ...
+    def __init__(self, diatheke_delete_session_response: _Optional[_Union[_diatheke_pb2.DeleteSessionResponse, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class UpdateSessionRequest(_message.Message):
     __slots__ = ("diatheke_update_session_request",)
     DIATHEKE_UPDATE_SESSION_REQUEST_FIELD_NUMBER: _ClassVar[int]
     diatheke_update_session_request: _diatheke_pb2.UpdateSessionRequest
-    def __init__(self, diatheke_update_session_request: _Optional[_Union[_diatheke_pb2.UpdateSessionRequest, _Mapping]] = ...) -> None: ...
+    def __init__(self, diatheke_update_session_request: _Optional[_Union[_diatheke_pb2.UpdateSessionRequest, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class UpdateSessionResponse(_message.Message):
     __slots__ = ("diatheke_update_session_response",)
     DIATHEKE_UPDATE_SESSION_RESPONSE_FIELD_NUMBER: _ClassVar[int]
     diatheke_update_session_response: _diatheke_pb2.UpdateSessionResponse
-    def __init__(self, diatheke_update_session_response: _Optional[_Union[_diatheke_pb2.UpdateSessionResponse, _Mapping]] = ...) -> None: ...
+    def __init__(self, diatheke_update_session_response: _Optional[_Union[_diatheke_pb2.UpdateSessionResponse, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StreamASRRequest(_message.Message):
     __slots__ = ("diatheke_stream_asr_request",)
     DIATHEKE_STREAM_ASR_REQUEST_FIELD_NUMBER: _ClassVar[int]
     diatheke_stream_asr_request: _diatheke_pb2.StreamASRRequest
-    def __init__(self, diatheke_stream_asr_request: _Optional[_Union[_diatheke_pb2.StreamASRRequest, _Mapping]] = ...) -> None: ...
+    def __init__(self, diatheke_stream_asr_request: _Optional[_Union[_diatheke_pb2.StreamASRRequest, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StreamASRResponse(_message.Message):
     __slots__ = ("diatheke_stream_asr_response",)
     DIATHEKE_STREAM_ASR_RESPONSE_FIELD_NUMBER: _ClassVar[int]
     diatheke_stream_asr_response: _diatheke_pb2.StreamASRResponse
-    def __init__(self, diatheke_stream_asr_response: _Optional[_Union[_diatheke_pb2.StreamASRResponse, _Mapping]] = ...) -> None: ...
+    def __init__(self, diatheke_stream_asr_response: _Optional[_Union[_diatheke_pb2.StreamASRResponse, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StreamTTSRequest(_message.Message):
     __slots__ = ("diatheke_stream_tts_request",)
     DIATHEKE_STREAM_TTS_REQUEST_FIELD_NUMBER: _ClassVar[int]
     diatheke_stream_tts_request: _diatheke_pb2.StreamTTSRequest
-    def __init__(self, diatheke_stream_tts_request: _Optional[_Union[_diatheke_pb2.StreamTTSRequest, _Mapping]] = ...) -> None: ...
+    def __init__(self, diatheke_stream_tts_request: _Optional[_Union[_diatheke_pb2.StreamTTSRequest, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StreamTTSResponse(_message.Message):
     __slots__ = ("diatheke_stream_tts_response",)
     DIATHEKE_STREAM_TTS_RESPONSE_FIELD_NUMBER: _ClassVar[int]
     diatheke_stream_tts_response: _diatheke_pb2.StreamTTSResponse
-    def __init__(self, diatheke_stream_tts_response: _Optional[_Union[_diatheke_pb2.StreamTTSResponse, _Mapping]] = ...) -> None: ...
+    def __init__(self, diatheke_stream_tts_response: _Optional[_Union[_diatheke_pb2.StreamTTSResponse, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class TranscribeRequest(_message.Message):
     __slots__ = ("diatheke_transcribe_request",)
     DIATHEKE_TRANSCRIBE_REQUEST_FIELD_NUMBER: _ClassVar[int]
     diatheke_transcribe_request: _diatheke_pb2.TranscribeRequest
-    def __init__(self, diatheke_transcribe_request: _Optional[_Union[_diatheke_pb2.TranscribeRequest, _Mapping]] = ...) -> None: ...
+    def __init__(self, diatheke_transcribe_request: _Optional[_Union[_diatheke_pb2.TranscribeRequest, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class TranscribeResponse(_message.Message):
     __slots__ = ("diatheke_transcribe_response",)
     DIATHEKE_TRANSCRIBE_RESPONSE_FIELD_NUMBER: _ClassVar[int]
     diatheke_transcribe_response: _diatheke_pb2.TranscribeResponse
-    def __init__(self, diatheke_transcribe_response: _Optional[_Union[_diatheke_pb2.TranscribeResponse, _Mapping]] = ...) -> None: ...
+    def __init__(self, diatheke_transcribe_response: _Optional[_Union[_diatheke_pb2.TranscribeResponse, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class GetImageRequest(_message.Message):
     __slots__ = ("relative_path",)
@@ -123,7 +123,7 @@ class ListProceduresResponse(_message.Message):
     __slots__ = ("procedures",)
     PROCEDURES_FIELD_NUMBER: _ClassVar[int]
     procedures: _containers.RepeatedCompositeFieldContainer[GetProceduresResponse]
-    def __init__(self, procedures: _Optional[_Iterable[_Union[GetProceduresResponse, _Mapping]]] = ...) -> None: ...
+    def __init__(self, procedures: _Optional[_Iterable[_Union[GetProceduresResponse, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class GetProceduresRequest(_message.Message):
     __slots__ = ("id",)
@@ -147,7 +147,7 @@ class GetProceduresResponse(_message.Message):
     input_conditions: str
     prerequisites_warning_text: str
     tasks: _containers.RepeatedCompositeFieldContainer[TaskData]
-    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., procedure_number: _Optional[str] = ..., additional_names: _Optional[str] = ..., input_conditions: _Optional[str] = ..., prerequisites_warning_text: _Optional[str] = ..., tasks: _Optional[_Iterable[_Union[TaskData, _Mapping]]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., procedure_number: _Optional[str] = ..., additional_names: _Optional[str] = ..., input_conditions: _Optional[str] = ..., prerequisites_warning_text: _Optional[str] = ..., tasks: _Optional[_Iterable[_Union[TaskData, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class InputConditionData(_message.Message):
     __slots__ = ("id", "applicability", "required_conditions", "personnel", "support_equipment", "additional_data")
@@ -179,7 +179,7 @@ class TaskData(_message.Message):
     additional_names: str
     warning_text: str
     steps: _containers.RepeatedCompositeFieldContainer[StepData]
-    def __init__(self, id: _Optional[str] = ..., task_name: _Optional[str] = ..., task_number: _Optional[str] = ..., additional_names: _Optional[str] = ..., warning_text: _Optional[str] = ..., steps: _Optional[_Iterable[_Union[StepData, _Mapping]]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., task_name: _Optional[str] = ..., task_number: _Optional[str] = ..., additional_names: _Optional[str] = ..., warning_text: _Optional[str] = ..., steps: _Optional[_Iterable[_Union[StepData, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class StepData(_message.Message):
     __slots__ = ("id", "instruction_text", "summary_text", "person", "task_number", "step_number", "image", "notes")
@@ -199,7 +199,7 @@ class StepData(_message.Message):
     step_number: str
     image: str
     notes: _containers.RepeatedCompositeFieldContainer[Notes]
-    def __init__(self, id: _Optional[str] = ..., instruction_text: _Optional[str] = ..., summary_text: _Optional[str] = ..., person: _Optional[str] = ..., task_number: _Optional[str] = ..., step_number: _Optional[str] = ..., image: _Optional[str] = ..., notes: _Optional[_Iterable[_Union[Notes, _Mapping]]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., instruction_text: _Optional[str] = ..., summary_text: _Optional[str] = ..., person: _Optional[str] = ..., task_number: _Optional[str] = ..., step_number: _Optional[str] = ..., image: _Optional[str] = ..., notes: _Optional[_Iterable[_Union[Notes, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class Notes(_message.Message):
     __slots__ = ("text",)
@@ -229,7 +229,7 @@ class GetEntityImageResponse(_message.Message):
     __slots__ = ("image_data_list",)
     IMAGE_DATA_LIST_FIELD_NUMBER: _ClassVar[int]
     image_data_list: _containers.RepeatedCompositeFieldContainer[ImageData]
-    def __init__(self, image_data_list: _Optional[_Iterable[_Union[ImageData, _Mapping]]] = ...) -> None: ...
+    def __init__(self, image_data_list: _Optional[_Iterable[_Union[ImageData, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class ImageData(_message.Message):
     __slots__ = ("id", "file_path", "caption")

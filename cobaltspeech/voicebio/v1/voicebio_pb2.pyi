@@ -3,7 +3,7 @@ from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -62,7 +62,7 @@ class ListModelsResponse(_message.Message):
     __slots__ = ("models",)
     MODELS_FIELD_NUMBER: _ClassVar[int]
     models: _containers.RepeatedCompositeFieldContainer[Model]
-    def __init__(self, models: _Optional[_Iterable[_Union[Model, _Mapping]]] = ...) -> None: ...
+    def __init__(self, models: _Optional[_Iterable[_Union[Model, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class StreamingEnrollRequest(_message.Message):
     __slots__ = ("config", "audio")
@@ -70,7 +70,7 @@ class StreamingEnrollRequest(_message.Message):
     AUDIO_FIELD_NUMBER: _ClassVar[int]
     config: EnrollmentConfig
     audio: Audio
-    def __init__(self, config: _Optional[_Union[EnrollmentConfig, _Mapping]] = ..., audio: _Optional[_Union[Audio, _Mapping]] = ...) -> None: ...
+    def __init__(self, config: _Optional[_Union[EnrollmentConfig, _Mapping[_Any, _Any]]] = ..., audio: _Optional[_Union[Audio, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StreamingEnrollResponse(_message.Message):
     __slots__ = ("voiceprint", "enrollment_status")
@@ -78,7 +78,7 @@ class StreamingEnrollResponse(_message.Message):
     ENROLLMENT_STATUS_FIELD_NUMBER: _ClassVar[int]
     voiceprint: Voiceprint
     enrollment_status: EnrollmentStatus
-    def __init__(self, voiceprint: _Optional[_Union[Voiceprint, _Mapping]] = ..., enrollment_status: _Optional[_Union[EnrollmentStatus, _Mapping]] = ...) -> None: ...
+    def __init__(self, voiceprint: _Optional[_Union[Voiceprint, _Mapping[_Any, _Any]]] = ..., enrollment_status: _Optional[_Union[EnrollmentStatus, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class EnrollmentConfig(_message.Message):
     __slots__ = ("model_id", "audio_format", "previous_voiceprint")
@@ -88,7 +88,7 @@ class EnrollmentConfig(_message.Message):
     model_id: str
     audio_format: AudioFormat
     previous_voiceprint: Voiceprint
-    def __init__(self, model_id: _Optional[str] = ..., audio_format: _Optional[_Union[AudioFormat, _Mapping]] = ..., previous_voiceprint: _Optional[_Union[Voiceprint, _Mapping]] = ...) -> None: ...
+    def __init__(self, model_id: _Optional[str] = ..., audio_format: _Optional[_Union[AudioFormat, _Mapping[_Any, _Any]]] = ..., previous_voiceprint: _Optional[_Union[Voiceprint, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class EnrollmentStatus(_message.Message):
     __slots__ = ("enrollment_complete", "additional_audio_required_seconds")
@@ -104,13 +104,13 @@ class StreamingVerifyRequest(_message.Message):
     AUDIO_FIELD_NUMBER: _ClassVar[int]
     config: VerificationConfig
     audio: Audio
-    def __init__(self, config: _Optional[_Union[VerificationConfig, _Mapping]] = ..., audio: _Optional[_Union[Audio, _Mapping]] = ...) -> None: ...
+    def __init__(self, config: _Optional[_Union[VerificationConfig, _Mapping[_Any, _Any]]] = ..., audio: _Optional[_Union[Audio, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StreamingVerifyResponse(_message.Message):
     __slots__ = ("result",)
     RESULT_FIELD_NUMBER: _ClassVar[int]
     result: VoiceprintComparisonResult
-    def __init__(self, result: _Optional[_Union[VoiceprintComparisonResult, _Mapping]] = ...) -> None: ...
+    def __init__(self, result: _Optional[_Union[VoiceprintComparisonResult, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class VoiceprintComparisonResult(_message.Message):
     __slots__ = ("is_match", "similarity_score")
@@ -128,7 +128,7 @@ class VerificationConfig(_message.Message):
     model_id: str
     audio_format: AudioFormat
     voiceprint: Voiceprint
-    def __init__(self, model_id: _Optional[str] = ..., audio_format: _Optional[_Union[AudioFormat, _Mapping]] = ..., voiceprint: _Optional[_Union[Voiceprint, _Mapping]] = ...) -> None: ...
+    def __init__(self, model_id: _Optional[str] = ..., audio_format: _Optional[_Union[AudioFormat, _Mapping[_Any, _Any]]] = ..., voiceprint: _Optional[_Union[Voiceprint, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StreamingIdentifyRequest(_message.Message):
     __slots__ = ("config", "audio")
@@ -136,7 +136,7 @@ class StreamingIdentifyRequest(_message.Message):
     AUDIO_FIELD_NUMBER: _ClassVar[int]
     config: IdentificationConfig
     audio: Audio
-    def __init__(self, config: _Optional[_Union[IdentificationConfig, _Mapping]] = ..., audio: _Optional[_Union[Audio, _Mapping]] = ...) -> None: ...
+    def __init__(self, config: _Optional[_Union[IdentificationConfig, _Mapping[_Any, _Any]]] = ..., audio: _Optional[_Union[Audio, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class StreamingIdentifyResponse(_message.Message):
     __slots__ = ("best_match_index", "voiceprint_comparison_results")
@@ -144,7 +144,7 @@ class StreamingIdentifyResponse(_message.Message):
     VOICEPRINT_COMPARISON_RESULTS_FIELD_NUMBER: _ClassVar[int]
     best_match_index: int
     voiceprint_comparison_results: _containers.RepeatedCompositeFieldContainer[VoiceprintComparisonResult]
-    def __init__(self, best_match_index: _Optional[int] = ..., voiceprint_comparison_results: _Optional[_Iterable[_Union[VoiceprintComparisonResult, _Mapping]]] = ...) -> None: ...
+    def __init__(self, best_match_index: _Optional[int] = ..., voiceprint_comparison_results: _Optional[_Iterable[_Union[VoiceprintComparisonResult, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class IdentificationConfig(_message.Message):
     __slots__ = ("model_id", "audio_format", "voiceprints")
@@ -154,7 +154,7 @@ class IdentificationConfig(_message.Message):
     model_id: str
     audio_format: AudioFormat
     voiceprints: _containers.RepeatedCompositeFieldContainer[Voiceprint]
-    def __init__(self, model_id: _Optional[str] = ..., audio_format: _Optional[_Union[AudioFormat, _Mapping]] = ..., voiceprints: _Optional[_Iterable[_Union[Voiceprint, _Mapping]]] = ...) -> None: ...
+    def __init__(self, model_id: _Optional[str] = ..., audio_format: _Optional[_Union[AudioFormat, _Mapping[_Any, _Any]]] = ..., voiceprints: _Optional[_Iterable[_Union[Voiceprint, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class VectorizeVoiceprintsRequest(_message.Message):
     __slots__ = ("model_id", "voiceprints")
@@ -162,13 +162,13 @@ class VectorizeVoiceprintsRequest(_message.Message):
     VOICEPRINTS_FIELD_NUMBER: _ClassVar[int]
     model_id: str
     voiceprints: _containers.RepeatedCompositeFieldContainer[Voiceprint]
-    def __init__(self, model_id: _Optional[str] = ..., voiceprints: _Optional[_Iterable[_Union[Voiceprint, _Mapping]]] = ...) -> None: ...
+    def __init__(self, model_id: _Optional[str] = ..., voiceprints: _Optional[_Iterable[_Union[Voiceprint, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class VectorizeVoiceprintsResponse(_message.Message):
     __slots__ = ("voiceprints",)
     VOICEPRINTS_FIELD_NUMBER: _ClassVar[int]
     voiceprints: _containers.RepeatedCompositeFieldContainer[VectorVoiceprint]
-    def __init__(self, voiceprints: _Optional[_Iterable[_Union[VectorVoiceprint, _Mapping]]] = ...) -> None: ...
+    def __init__(self, voiceprints: _Optional[_Iterable[_Union[VectorVoiceprint, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class CompareVoiceprintsRequest(_message.Message):
     __slots__ = ("model_id", "target_voiceprint", "reference_voiceprints")
@@ -178,7 +178,7 @@ class CompareVoiceprintsRequest(_message.Message):
     model_id: str
     target_voiceprint: Voiceprint
     reference_voiceprints: _containers.RepeatedCompositeFieldContainer[Voiceprint]
-    def __init__(self, model_id: _Optional[str] = ..., target_voiceprint: _Optional[_Union[Voiceprint, _Mapping]] = ..., reference_voiceprints: _Optional[_Iterable[_Union[Voiceprint, _Mapping]]] = ...) -> None: ...
+    def __init__(self, model_id: _Optional[str] = ..., target_voiceprint: _Optional[_Union[Voiceprint, _Mapping[_Any, _Any]]] = ..., reference_voiceprints: _Optional[_Iterable[_Union[Voiceprint, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class CompareVoiceprintsResponse(_message.Message):
     __slots__ = ("best_match_index", "voiceprint_comparison_results")
@@ -186,7 +186,7 @@ class CompareVoiceprintsResponse(_message.Message):
     VOICEPRINT_COMPARISON_RESULTS_FIELD_NUMBER: _ClassVar[int]
     best_match_index: int
     voiceprint_comparison_results: _containers.RepeatedCompositeFieldContainer[VoiceprintComparisonResult]
-    def __init__(self, best_match_index: _Optional[int] = ..., voiceprint_comparison_results: _Optional[_Iterable[_Union[VoiceprintComparisonResult, _Mapping]]] = ...) -> None: ...
+    def __init__(self, best_match_index: _Optional[int] = ..., voiceprint_comparison_results: _Optional[_Iterable[_Union[VoiceprintComparisonResult, _Mapping[_Any, _Any]]]] = ...) -> None: ...
 
 class Voiceprint(_message.Message):
     __slots__ = ("data",)
@@ -206,7 +206,7 @@ class AudioFormat(_message.Message):
     AUDIO_FORMAT_HEADERED_FIELD_NUMBER: _ClassVar[int]
     audio_format_raw: AudioFormatRAW
     audio_format_headered: AudioFormatHeadered
-    def __init__(self, audio_format_raw: _Optional[_Union[AudioFormatRAW, _Mapping]] = ..., audio_format_headered: _Optional[_Union[AudioFormatHeadered, str]] = ...) -> None: ...
+    def __init__(self, audio_format_raw: _Optional[_Union[AudioFormatRAW, _Mapping[_Any, _Any]]] = ..., audio_format_headered: _Optional[_Union[AudioFormatHeadered, str]] = ...) -> None: ...
 
 class AudioFormatRAW(_message.Message):
     __slots__ = ("encoding", "bit_depth", "byte_order", "sample_rate", "channels")
@@ -236,7 +236,7 @@ class Model(_message.Message):
     id: str
     name: str
     attributes: ModelAttributes
-    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., attributes: _Optional[_Union[ModelAttributes, _Mapping]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., attributes: _Optional[_Union[ModelAttributes, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class ModelAttributes(_message.Message):
     __slots__ = ("sample_rate",)
