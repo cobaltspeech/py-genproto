@@ -309,16 +309,18 @@ class StreamASRWithPartialsResponse(_message.Message):
     def __init__(self, partial_result: _Optional[_Union[_cubic_pb2.RecognitionResult, _Mapping[_Any, _Any]]] = ..., asr_result: _Optional[_Union[ASRResult, _Mapping[_Any, _Any]]] = ..., wakeword_result: _Optional[_Union[WakewordResult, _Mapping[_Any, _Any]]] = ...) -> None: ...
 
 class ASRResult(_message.Message):
-    __slots__ = ("text", "confidence", "timed_out", "cubic_result")
+    __slots__ = ("text", "confidence", "timed_out", "cubic_result", "metadata")
     TEXT_FIELD_NUMBER: _ClassVar[int]
     CONFIDENCE_FIELD_NUMBER: _ClassVar[int]
     TIMED_OUT_FIELD_NUMBER: _ClassVar[int]
     CUBIC_RESULT_FIELD_NUMBER: _ClassVar[int]
+    METADATA_FIELD_NUMBER: _ClassVar[int]
     text: str
     confidence: float
     timed_out: bool
     cubic_result: _cubic_pb2.RecognitionResult
-    def __init__(self, text: _Optional[str] = ..., confidence: _Optional[float] = ..., timed_out: _Optional[bool] = ..., cubic_result: _Optional[_Union[_cubic_pb2.RecognitionResult, _Mapping[_Any, _Any]]] = ...) -> None: ...
+    metadata: str
+    def __init__(self, text: _Optional[str] = ..., confidence: _Optional[float] = ..., timed_out: _Optional[bool] = ..., cubic_result: _Optional[_Union[_cubic_pb2.RecognitionResult, _Mapping[_Any, _Any]]] = ..., metadata: _Optional[str] = ...) -> None: ...
 
 class WakewordResult(_message.Message):
     __slots__ = ("timestamp_ms", "confidence", "is_accepted", "metadata", "wakeword")
